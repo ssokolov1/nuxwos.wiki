@@ -194,9 +194,16 @@ rm -rf nxserver/data
 
 Repeat the previous step for 
 
-* [nuxeo-csv](https://connect.nuxeo.com/nuxeo/site/marketplace/package/nuxeo-csv)
+* [nuxeo-csv](https://connect.nuxeo.com/nuxeo/site/marketplace/package/nuxeo-csv?version=2021.1.19)
 * [nuxeo-api-playground](https://connect.nuxeo.com/nuxeo/site/marketplace/package/nuxeo-api-playground)
 
+> Notice that some addon require a certain nuxeo version. You can determine your version of nuxeo by running command
+
+```sh
+bin/nuxeoctl showconf | grep org.nuxeo.ecm.product.version
+```
+
+So if you nuxeo version is 2021.19 then use addon version 2021.19.
 
 ### Start nuxeo server
 
