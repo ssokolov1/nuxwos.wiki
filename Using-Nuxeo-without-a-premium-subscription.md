@@ -135,6 +135,17 @@ We will review this use case later.
 
 If by some reason you are not able to use default ports [check this document](https://doc.nuxeo.com/nxdoc/ports-usage-and-firewall-considerations/) to configure alternative port usage.
 
+#### Use config file examples
+
+When working in this tutorial we would need to change config properties multiple times. It might be easier to take advantage of provided examples
+
+```sh
+#Symlink nuxeo config file from tutorial example
+cd ~/projects/nuxwos/server/bin
+mv nuxeo.conf ~nuxeo.conf
+ln -s ../../configuration/basic/nuxeo.conf ./nuxeo.conf 
+```
+
 ### Use java 11
 
 Before you start the server ensure you have JAVA_HOME pointing to JAVA 11.
@@ -205,6 +216,16 @@ bin/nuxeoctl showconf | grep org.nuxeo.ecm.product.version
 
 So if you nuxeo version is 2021.19 then use addon version 2021.19.
 
+### Configure log file
+nuxeo logging configuration is stored inside file *~/projects/nuxwos/server/lib/log4j2.xml*
+
+```sh
+#Symlink logging config file from tutorial example
+cd ~/projects/nuxwos/server/lib
+mv log4j2.xml ~log4j2.xml
+ln -s ../../configuration/basic/log4j2.xml log4j2.xml
+```
+
 ### Start nuxeo server
 
 
@@ -214,12 +235,12 @@ export JAVA_HOME=/Library/Java/JavaVirtualMachines/jdk-11.0.10.jdk/Contents/Home
 bin/nuxeoctl startbg 
 ```
 
-> I would suggest to wrap bellow commands in a script called nx_run. It will make it easier to start server
+> I would suggest to wrap these commands in a script called nx_run. It will make it easier to start server next time
 
 ```sh
 #!sh
 export JAVA_HOME=/Library/Java/JavaVirtualMachines/jdk-11.0.10.jdk/Contents/Home 
-./bin/nuxeoctl startb
+./bin/nuxeoctl startbg
 ```
 
 #### Monitor server log
@@ -242,13 +263,3 @@ Google chrome will warn you about username and password being too simple.
 Visit page http://localhost:8080/nuxeo/ui/#!/admin/user-group-management and create another user with more sophisticated credentials and add to administrators group
 
 
-#### Use config file examples
-
-When working in this tutorial we would need to change config properties multiple times. It might be easier to take advantage of provided examples
-
-```sh
-#Symlink nuxeo config file from tutorial example
-cd ~/projects/nuxwos/server/bin
-rm -rf nuxeo.conf
-ln -s ../../configuration/basic/nuxeo.conf ./nuxeo.conf 
-```
