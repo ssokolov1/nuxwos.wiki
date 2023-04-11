@@ -51,12 +51,11 @@ If you are into this you might review different installation options [here](http
 
 The rest of tutorial is focused on mac and linux users. Windows users would need to install git bash tool and use it for Linux like experience.
 
-#### Create project directory
+#### Clone project
 
 ```sh
 cd ~/projects
-mkdir nuxwos
-cd nuxwos
+git clone git@github.com:ssokolov1/nuxwos.git
 ```
 
 Feel free to adjust folder names but from this moment let assume that folder “~/projects/nuxwos” is the place where all project files to be stored
@@ -72,6 +71,7 @@ mv nuxeo-server-tomcat-2021.1 server
 cd server
 ```
 
+Pay attention that file *./gitignore* contains entry for server directory to avoid committing it.
 
 #### Edit nuxeo config file
 
@@ -206,14 +206,6 @@ Google chrome will warn you about username and password being too simple.
 
 Visit page http://localhost:8080/nuxeo/ui/#!/admin/user-group-management and create another user with more sophisticated credentials and add to administrators group
 
-### Using resources provided with this tutorial
-
-#### Checkout git project
-
-```sh
-cd ~/projects/nuxwos
-git clone git@github.com:ssokolov1/nuxwos.git
-```
 
 #### Use config file examples
 
@@ -223,5 +215,5 @@ When working in this tutorial we would need to change config properties multiple
 #Symlink nuxeo config file from tutorial example
 cd ~/projects/nuxwos/server/bin
 rm -rf nuxeo.conf
-ln -s ../../nuxwos/configuration/basic/nuxeo.conf ./nuxeo.conf 
+ln -s ../../configuration/basic/nuxeo.conf ./nuxeo.conf 
 ```
