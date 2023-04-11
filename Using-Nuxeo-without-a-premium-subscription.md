@@ -42,11 +42,10 @@ After completing registration please download zip file with Nuxeo LTS 2021. Nuxe
 
 Later we will explore a use case of running it with MongoDB, full fledged elasticsearch and kafka.
 
-https://connect.nuxeo.com/nuxeo/site/connect/distributions/view/NX-DISTRIB-681
+[Nuxeo Server Zip Archive](https://connect.nuxeo.com/nuxeo/site/connect/distributions/view/NX-DISTRIB-681)
 
-If you are into this you might review different installation options here but chances are you would not need it.
+If you are into this you might review different installation options [here](https://doc.nuxeo.com/nxdoc/tomcat-server-zip/) but chances are you would not need other than the one explained in this tutorial.
 
-https://doc.nuxeo.com/nxdoc/tomcat-server-zip/ 
 
 ## Tutorial for mac and linux users
 
@@ -54,9 +53,11 @@ The rest of tutorial is focused on mac and linux users. Windows users would need
 
 #### Create project directory
 
+```sh
 cd ~/projects
 mkdir nuxwos
 cd nuxwos
+```
 
 Feel free to adjust folder names but from this moment let assume that folder “~/projects/nuxwos” is the place where all project files to be stored
 
