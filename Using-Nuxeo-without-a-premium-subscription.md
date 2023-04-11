@@ -24,7 +24,7 @@ So register and it will let you download nuxeo distribution files. After registr
 After registration you can explore some free resources.
 
 ### API Explorer
-* [Explorer][https://explorer.nuxeo.com/nuxeo/site/distribution/Nuxeo%20Platform-2021/listExtensionPoints] - list of customizable API endpoints. We will focus on this later in this tutorial. For now just bookmark the site.
+* [Explorer](https://explorer.nuxeo.com/nuxeo/site/distribution/Nuxeo%20Platform-2021/listExtensionPoints) - list of customizable API endpoints. We will focus on this later in this tutorial. For now just bookmark the site.
 
 ### API Playground
 [Playground for REST API endpoints](https://try.hyland.com/solutions/nuxeo/nuxeo-api-playground) - at the beginning you might find this tool of a little use as you do not have any particular use case in mind. However as you use nuxeo you might find helpful to visit this site in order to see which REST endpoints are available and align it with your specific use cases. 
