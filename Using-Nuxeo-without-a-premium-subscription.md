@@ -135,26 +135,37 @@ We will review this use case later.
 
 If by some reason you are not able to use default ports [check this document](https://doc.nuxeo.com/nxdoc/ports-usage-and-firewall-considerations/) to configure alternative port usage.
 
+### Use java 11
+
+Before you start the server ensure you have JAVA_HOME pointing to JAVA 11.
+
+Nuxeo requires this version to run as it the one that contains nashorn library. Alternatively use later version of Java but add [nashorn library to classpath](https://docs.oracle.com/javase/10/nashorn/introduction.htm#JSNUG136).
+
+
 ### Install free UI addon
 
 Download addon from [this page](https://connect.nuxeo.com/nuxeo/site/marketplace/package/nuxeo-web-ui). You should be logged in to be able to download files. 
 
 When you click “Install” on download page system will offer you to install addon using command line script directly from marketplace. This option works for paying customers. As we are trying to use nuxeo for free let just download package into ~/projects/nostudio/server and then run the command manually.
 
+```sh
 cd ~/projects/nuxwos/server
 bin/nuxeoctl mp-install nuxeo-web-ui-3.0.21.zip
+```
 
 Let verify that package was installed
 
+```sh
 bin/nuxeoctl mp-list
-
+```
 
 
 It should show 
 
+```sh
 Local packages:
  addon     started	nuxeo-web-ui (id: nuxeo-web-ui-3.0.21)
-
+```
 
 #### Optional. Create a script to install addons
 
@@ -178,9 +189,17 @@ cd ~/projects/nuxwos/server
 rm -rf nxserver/data
 ```
 
+
+### Install additional addons
+
+Repeat the previous step for 
+
+* [nuxeo-csv](https://connect.nuxeo.com/nuxeo/site/marketplace/package/nuxeo-csv)
+* [nuxeo-api-playground](https://connect.nuxeo.com/nuxeo/site/marketplace/package/nuxeo-api-playground)
+
+
 ### Start nuxeo server
 
-Before you start the server ensure you have JAVA_HOME pointing to JAVA 11. Nuxeo requires this version to run
 
 ```sh
 cd ~/projects/nuxwos/server
