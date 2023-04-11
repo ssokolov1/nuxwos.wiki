@@ -146,7 +146,7 @@ Nuxeo requires this version to run as it the one that contains nashorn library. 
 
 Download addon from [this page](https://connect.nuxeo.com/nuxeo/site/marketplace/package/nuxeo-web-ui). You should be logged in to be able to download files. 
 
-When you click “Install” on download page system will offer you to install addon using command line script directly from marketplace. This option works for paying customers. As we are trying to use nuxeo for free let just download package into ~/projects/nostudio/server and then run the command manually.
+When you click “Install” on download page system will offer you to install addon using command line script directly from marketplace. This option works for paying customers. As we are trying to use nuxeo for free let just download package into *~/projects/nuxwos/server* and then run the command manually.
 
 ```sh
 cd ~/projects/nuxwos/server
