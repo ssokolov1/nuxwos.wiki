@@ -207,7 +207,7 @@ Repeat the previous step for
 
 * [nuxeo-csv](https://connect.nuxeo.com/nuxeo/site/marketplace/package/nuxeo-csv?version=2021.1.19)
 * [nuxeo-api-playground](https://connect.nuxeo.com/nuxeo/site/marketplace/package/nuxeo-api-playground)
-* [nuxei-ai-core](https://connect.nuxeo.com/nuxeo/site/marketplace/package/nuxeo-ai-core?version=3.1.2-2021)
+* [nuxeo-ai-core](https://connect.nuxeo.com/nuxeo/site/marketplace/package/nuxeo-ai-core?version=3.1.2-2021)
 
 > Notice that some addon require a certain nuxeo version. You can determine your version of nuxeo by running command
 
@@ -215,7 +215,7 @@ Repeat the previous step for
 bin/nuxeoctl showconf | grep org.nuxeo.ecm.product.version
 ```
 
-So if you nuxeo version is 2021.19 then use addon version 2021.19.
+So if you nuxeo version is 2021.19 then use addon version 2021.19. Sometimes it is not that easy to identify addon compatibility because they might depend on other addons like nuxeo-web-ui. In this case it requires a few tries to figure out which addon version is compatible with the current server version and other addons. 
 
 ### Configure log file
 nuxeo logging configuration is stored inside file *~/projects/nuxwos/server/lib/log4j2.xml*
