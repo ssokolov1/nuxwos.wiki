@@ -1,34 +1,40 @@
-# Using Nuxeo without a premium subscription
+# Using Nuxeo Without Studio
 
 ## Registration on Hyland site
 
-Nuxeo is owned by Hyland software. Hyland provides access to certain free resources that every developer can take advantage.
+Nuxeo is owned by Hyland software. Hyland provides access to certain free resources that users can take advantage.
 
 * [Hyland Nuxeo University](https://university.hyland.com/pages/nuxeo) - there are a lot of free categorized videos that could explain how to implement common use cases using Nuxeo. This [requires registration](https://university.hyland.com/). 
 
 
+## Registration on Nuxeo site
 
+Another step is to register on nuxeo website. When we are not going to use premium features in this tutorial, some functionality is only unlocked after registration. 
 
-## Registration on nuxeo site
+One is the ability to download nuxeo binaries, second is to download addons from the [nuxeo marketplace](https://connect.nuxeo.com/nuxeo/site/marketplace).
 
-First step is to register on nuxeo website. When we are not going to use premium features in this tutorial, some functionality is only unlocked after registration. 
-
-One is ability to download nuxeo binaries another is ability to use nuxeo university.
-
-Even it says you are registering to trial, the trial term only applies to access nuxeo studio that this tutorial is not intend to use. 
+Even it says you are registering to studio trial, the trial term only applies to access nuxeo studio that this tutorial is not intend to use. When trial is expired, users can still download binary files and use other resources.
 
 So register and it will let you download nuxeo distribution files. After registration you would need to wait for activation email and then enter your password.
 
-https://connect.nuxeo.com/register/#/
+[Registration Page](https://connect.nuxeo.com/register/#/)
 
-## Resources
+## Free resources
+
+After registration you can explore some free resources.
 
 ### API Explorer
 * [Explorer][https://explorer.nuxeo.com/nuxeo/site/distribution/Nuxeo%20Platform-2021/listExtensionPoints] - list of customizable API endpoints. We will focus on this later in this tutorial. For now just bookmark the site.
 
-### [Playground for REST API endpoints](https://try.hyland.com/solutions/nuxeo/nuxeo-api-playground) - at the beginning you might find this tool of a little use as you do not have any particular use case in mind. However as you use nuxeo you might find helpful to visit this site in order to see which REST endpoints are available and align it with your specific use cases. 
+### API Playground
+[Playground for REST API endpoints](https://try.hyland.com/solutions/nuxeo/nuxeo-api-playground) - at the beginning you might find this tool of a little use as you do not have any particular use case in mind. However as you use nuxeo you might find helpful to visit this site in order to see which REST endpoints are available and align it with your specific use cases. 
 
 When you have your own nuxeo instance running we will add this as an addon and run API playground locally. So you can explore REST endpoints directly against your local Nuxeo instance and its data storage.
+
+### Marketplace
+
+[nuxeo marketplace](https://connect.nuxeo.com/nuxeo/site/marketplace) - this site provides access to free and premium extensions that nuxeo can offer. We will use some right from the start.
+
 
 ## Downloads:
 
@@ -87,13 +93,15 @@ Notes for simple config file
 
 Default nuxeo config file is rather long and let focus on some essential properties
 
-Dev mode to true
-
+```
+#Dev mode to true
 org.nuxeo.dev=true
+```
 
 
+#### Server URL
 
-Server URL
+Nuxeo config file has a section to define publicly accessible server URL. It is done to let Nuxeo properly generate redirect links.
 
 Default values should work for our simple training case. 
 
@@ -109,7 +117,7 @@ org.nuxeo.ecm.contextPath=/nuxeo
 
 If by some reason you are not able to use default ports[, use this document](https://doc.nuxeo.com/nxdoc/ports-usage-and-firewall-considerations/) to configure other ports.
 
-Install free UI addon
+#### Install free UI addon
 
 Download addon from [this page](https://connect.nuxeo.com/nuxeo/site/marketplace/package/nuxeo-web-ui). You should be logged in to be able to download files. 
 
@@ -133,14 +141,14 @@ Local packages:
 
 
 
-### Optional. Reset server to a blank state
+#### Optional. Reset server to a blank state
 
 H2 database, embedded elasticsearch and queues are stored in folder ./nxserver/data. In case if you want to start over after doing some problematic changes delete this folder
 
 cd ~/projects/nuxwos/server
 rm -rf nxserver/data
 
-Start server
+#### Start server
 
 Before you start the server ensure you have JAVA_HOME pointing to JAVA 11. Nuxeo requires this version to run
 
@@ -148,11 +156,11 @@ cd ~/projects/nuxwos/server
 export JAVA_HOME=/Library/Java/JavaVirtualMachines/jdk-11.0.10.jdk/Contents/Home 
 bin/nuxeoctl startbg 
 
-Monitor server log
+#### Monitor server log
 
 tail -f ./log/server.log
 
-Access web UI
+#### Access web UI
 
 http://localhost:8080/nuxeo/ui/#!/home Administrator:Administrator
 
@@ -169,7 +177,7 @@ git clone git@github.com:ssokolov1/nuxwos.git
 
 #### Use config file examples
 
-When working in this tutorial we would need to change config properties multiple times. 
+When working in this tutorial we would need to change config properties multiple times. It might be easier to take advantage of provided examples
 
 ```sh
 #Symlink nuxeo config file from tutorial exmample
