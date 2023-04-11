@@ -48,9 +48,11 @@ If you are into this you might review different installation options here but ch
 
 https://doc.nuxeo.com/nxdoc/tomcat-server-zip/ 
 
-Mac Users
+## Tutorial for mac and linux users
 
-Create project directory
+The rest of tutorial is focused on mac and linux users. Windows users would need to install git bash tool and use it for Linux like experience.
+
+#### Create project directory
 
 cd ~/projects
 mkdir nuxwos
@@ -58,7 +60,7 @@ cd nuxwos
 
 Feel free to adjust folder names but from this moment let assume that folder “~/projects/nuxwos” is the place where all project files to be stored
 
-Unzip nuxeo server
+#### Unzip nuxeo server
 
 Copy downloaded nuxeo-server-tomcat-2021.1.zip file to folder ~/projects/nuxwos
 
@@ -69,37 +71,42 @@ cd server
 
 
 
-Edit nuxeo config file
+#### Edit nuxeo config file
 
+```
 cd ~/projects/nuxwos/server
 vi bin/nuxeo.conf
+```
 
 As you can see I prefer to use vim but you can use any other editor of your choice. 
 
-Important to note here that nuxeo server configuration is stored inside this file ~/projects/nostudio/server/bin/nuxeo.conf
-
-As we going to work with this file a lot, it might make sense to create a shell alias or a script that when available in path will run the above command. 
-
-If you plan to have a lot of nuxeo projects going then having shortcuts defined for common nuxeo operations might save you sometime.
-
-
-
-#!sh
-vi bin/nuxeo.conf
-
-
-
-Notes for simple config file
-
-Default nuxeo config file is rather long and let focus on some essential properties
+Important to note here that nuxeo server configuration is stored inside this file 
 
 ```
-#Dev mode to true
+~/projects/nuxwos/server/bin/nuxeo.conf
+```
+
+As we going to work with this file a lot, it might make sense to create a shell alias or a script that when available in path will run the following command when executed in nuxeo server directory. 
+
+```
+#!sh
+vi bin/nuxeo.conf
+```
+
+If you plan to work a lot with nuxeo projects then having shortcuts defined for common nuxeo operations might save you some time.
+
+
+#### Notes for simple config file
+
+Default nuxeo config file is rather long to explain but let spend some time to review a few essential properties
+
+```
+#Enable dev mode 
 org.nuxeo.dev=true
 ```
 
 
-#### Server URL
+* Define server URL
 
 Nuxeo config file has a section to define publicly accessible server URL. It is done to let Nuxeo properly generate redirect links.
 
@@ -115,17 +122,15 @@ org.nuxeo.ecm.contextPath=/nuxeo
 # nuxeo.url=https://nuxeo.domainone.com/nuxeo
 
 
-If by some reason you are not able to use default ports[, use this document](https://doc.nuxeo.com/nxdoc/ports-usage-and-firewall-considerations/) to configure other ports.
+If by some reason you are not able to use default ports [use this document](https://doc.nuxeo.com/nxdoc/ports-usage-and-firewall-considerations/) to configure alternative port usage.
 
-#### Install free UI addon
+### Install free UI addon
 
 Download addon from [this page](https://connect.nuxeo.com/nuxeo/site/marketplace/package/nuxeo-web-ui). You should be logged in to be able to download files. 
 
 When you click “Install” on download page system will offer you to install addon using command line script directly from marketplace. This option works for paying customers. As we are trying to use nuxeo for free let just download package into ~/projects/nostudio/server and then run the command manually.
 
-
-
-cd ~/projects/nostudio/server
+cd ~/projects/nuxwos/server
 bin/nuxeoctl mp-install nuxeo-web-ui-3.0.21.zip
 
 Let verify that package was installed
@@ -140,31 +145,64 @@ Local packages:
  addon     started	nuxeo-web-ui (id: nuxeo-web-ui-3.0.21)
 
 
+#### Optional. Create a script to install addons
+
+```sh
+#!sh
+export JAVA_HOME=/Library/Java/JavaVirtualMachines/jdk-11.0.10.jdk/Contents/Home
+
+if [ $1 ];
+  then
+    $printf yes | ./bin/nuxeoctl mp-install $1
+fi
+```
+It will install addon package provided as the first argument.
 
 #### Optional. Reset server to a blank state
 
-H2 database, embedded elasticsearch and queues are stored in folder ./nxserver/data. In case if you want to start over after doing some problematic changes delete this folder
+Data for H2 database, embedded elasticsearch and queues is stored in folder ./nxserver/data. In case if you want to start over after doing some erronios changes delete this folder
 
+```sh
 cd ~/projects/nuxwos/server
 rm -rf nxserver/data
+```
 
-#### Start server
+### Start nuxeo server
 
 Before you start the server ensure you have JAVA_HOME pointing to JAVA 11. Nuxeo requires this version to run
 
+```sh
 cd ~/projects/nuxwos/server
 export JAVA_HOME=/Library/Java/JavaVirtualMachines/jdk-11.0.10.jdk/Contents/Home 
 bin/nuxeoctl startbg 
+```
+
+> I would suggest to wrap bellow commands in a script called nx_run. It will make it easier to start server
+
+```sh
+#!sh
+export JAVA_HOME=/Library/Java/JavaVirtualMachines/jdk-11.0.10.jdk/Contents/Home 
+./bin/nuxeoctl startb
+```
 
 #### Monitor server log
 
 tail -f ./log/server.log
 
+> Again wrap it into a script nx_log. Will save you some time as checking nuxeo logs is a very common task
+
+```sh
+#!sh
+tail -f ./log/server.log
+```
+
 #### Access web UI
 
 http://localhost:8080/nuxeo/ui/#!/home Administrator:Administrator
 
-Google chrome will warn you about username and password being too simple. Visit page http://localhost:8080/nuxeo/ui/#!/admin/user-group-management and create another user with more sophisticated credentials and add to administrators group
+Google chrome will warn you about username and password being too simple. 
+
+Visit page http://localhost:8080/nuxeo/ui/#!/admin/user-group-management and create another user with more sophisticated credentials and add to administrators group
 
 ### Using resources provided with this tutorial
 
@@ -180,7 +218,7 @@ git clone git@github.com:ssokolov1/nuxwos.git
 When working in this tutorial we would need to change config properties multiple times. It might be easier to take advantage of provided examples
 
 ```sh
-#Symlink nuxeo config file from tutorial exmample
+#Symlink nuxeo config file from tutorial example
 cd ~/projects/nuxwos/server/bin
 rm -rf nuxeo.conf
 ln -s ../../nuxwos/configuration/basic/nuxeo.conf ./nuxeo.conf 
