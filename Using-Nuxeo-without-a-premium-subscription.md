@@ -116,13 +116,15 @@ Default values should work for our simple training case.
 
 But if you configure nginx or apache servers to provide a web front for nuxeo then you would need to adjust below properties to match to publicly exposed server URLs
 
+
+```sh
 nuxeo.url=http://localhost:8080/nuxeo
 nuxeo.virtual.host=http://localhost:8080/
 org.nuxeo.ecm.contextPath=/nuxeo
 # If nuxeo is hidden behind a web server:
 # nuxeo.virtual.host=https://nuxeo.domainone.com/
 # nuxeo.url=https://nuxeo.domainone.com/nuxeo
-
+```
 
 If by some reason you are not able to use default ports [use this document](https://doc.nuxeo.com/nxdoc/ports-usage-and-firewall-considerations/) to configure alternative port usage.
 
