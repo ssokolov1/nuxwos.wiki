@@ -65,11 +65,12 @@ Feel free to adjust folder names but from this moment let assume that folder “
 
 Copy downloaded nuxeo-server-tomcat-2021.1.zip file to folder ~/projects/nuxwos
 
+```sh
 cd ~/projects/nuxwos
 unzip nuxeo-server-tomcat-2021.1.zip
 mv nuxeo-server-tomcat-2021.1 server
 cd server
-
+```
 
 
 #### Edit nuxeo config file
