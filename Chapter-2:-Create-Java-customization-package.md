@@ -12,3 +12,5 @@ In this chapter we would create a custom customization artifact. Nuxeo does not 
 
 * [Intellij Community Edition](https://www.jetbrains.com/idea/download/#section=mac) or if you have a license use ultimate edition. You can use VIM or VS Code if you are more inclined to use these tools. Just be prepared to edit a lot of files.
 
+## Project bootstrap
+
