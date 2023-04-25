@@ -1,4 +1,4 @@
-# Using Nuxeo Without Studio
+# Chapter 1: Setup nuxeo server
 
 ## Registration on Hyland site
 
