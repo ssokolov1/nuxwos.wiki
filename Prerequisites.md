@@ -21,6 +21,19 @@ sudo apt-get install imagemagick
 
 * libre office
 
-```
+```sh
 sudo apt-get install libreoffice
+```
+
+* exiftool
+
+```sh
+sudo apt-get install libimage-exiftool-perl
+```
+
+* ccextractor
+
+```sh
+sudo apt-get install ccextractor
+
 ```
