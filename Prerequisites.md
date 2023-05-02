@@ -9,7 +9,7 @@ sudo apt-get install openjdk-11-jdk
 * ffmpeg
 
 ```sh
-sudo apt-get install openjdk-11-jdk
+sudo apt-get install ffmpeg
 ```
 
 * imagemgk
