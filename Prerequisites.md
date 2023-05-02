@@ -35,5 +35,9 @@ sudo apt-get install libimage-exiftool-perl
 
 ```sh
 sudo apt-get install ccextractor
+```
 
+* mongodb (optional)
+```sh
+sudo apt-get install mongodb
 ```
