@@ -41,3 +41,8 @@ sudo apt-get install ccextractor
 ```sh
 sudo apt-get install mongodb
 ```
+
+* kafka (optional)
+```sh
+wget https://downloads.apache.org/kafka/3.4.0/kafka_2.12-3.4.0.tgz
+```
