@@ -46,3 +46,17 @@ sudo apt-get install mongodb
 ```sh
 wget https://downloads.apache.org/kafka/3.4.0/kafka_2.12-3.4.0.tgz
 ```
+
+# Nuxeo Source Code
+
+Clone these git repositories to get access to nuxeo source code. 
+
+It is very helpful especially when customizing user interface
+
+```
+#General UI package
+git clone git@github.com:nuxeo/nuxeo-web-ui.git
+
+#Some additional UI elements
+git clone https://github.com/nuxeo/nuxeo-ui-elements
+```
